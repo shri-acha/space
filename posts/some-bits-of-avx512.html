@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Some bits of AVX512 — Shriharsh S. Acharya</title>
+  <link href="../style.css" rel="stylesheet">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<button id="theme_toggle" aria-label="Toggle dark mode">dark</button>
+<canvas width="800" height="600" id="mb_set"></canvas>
+<div class="middle_container">
+  <div class="page_card">
+    <h2>Some bits of AVX512</h2>
+    <div class="page_head_subsection" style="align-items: stretch;">
+      <p>I've wanted to contribute to LLVM for a while. I use compilers a lot, and I've written a couple of small ones myself, so getting to work on Clang was pretty exciting.</p>
+      <p>One issue I worked on was about constexpr support for AVX512 integer comparison intrinsics. My contribution was adding the remaining test coverage, not implementing the whole constant evaluator.</p>
+      <h3>What's with the mask?</h3>
+      <p>With these comparison intrinsics, the result is a bitmask. Each bit tells you whether the comparison for the corresponding pair of vector elements was true.</p>
+      <p>For instance, comparing <code>[1, 2, 3, 4]</code> and <code>[1, 0, 3, 5]</code> for equality gives <code>0b0101</code>, if we take the first element as the least significant bit. Rather neat.</p>
+      <p>Now, if the operands are known at compile time, Clang should be able to evaluate the expression without running an AVX512 instruction on the machine.</p>
+      <h3>The actual work</h3>
+      <p>There are more combinations than you might first expect. Signed and unsigned integers, 8/16/32/64-bit elements, 128/256/512-bit vectors, masked variants, and different comparison predicates. My PR filled in tests for the remaining masked integer comparison intrinsics.</p>
+      <p>It's not the sort of work that makes for an exciting demo. But tests are how a compiler remembers what it promised to do, and getting even a small change into LLVM was a nice experience.</p>
+      <p>The PR was merged on October 5, 2026.</p>
+      <p><a href="https://github.com/llvm/llvm-project/pull/228660">My LLVM PR (#228660)</a> and the <a href="https://github.com/llvm/llvm-project/issues/162054">original issue (#162054)</a>.</p>
+      <p><a href="../blogs.html">Back to blogs</a></p>
+    </div>
+  </div>
+</div>
+<footer style="margin: 1rem;">made with &lt;3 by shri.</footer>
+</body>
+</html>
